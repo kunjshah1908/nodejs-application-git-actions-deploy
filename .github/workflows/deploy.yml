@@ -21,3 +21,28 @@ jobs:
                     cd /home/ec2-user/Kunj/nodeapp/nodejs-application-git-actions-deploy
                     git pull
                     docker compose up -d --build
+# You have to generate the keys (private and public both):
+#  1. Command (on here terminal): ssh-keygen -t rsa -b 4096 -C "EC2@kunj.dev"
+#  2. paste the working directory of project there
+#  3. keey empty .. (press enter enter ..)
+#  4. you will see something like :
+#            +---[RSA 4096]----+
+#         |    . .            |
+#         |     +             |
+#         |      + .    . .   |
+#         |     + + =  . +   .|
+#         |    o = . So o + oo|
+#         |     = .   .= o =o=|
+#         |    . .    ..O...*o|
+#         |            E.=o= o|
+#         |          .+ =oo.+.|
+#         |  ----[SHA256]-----+
+#
+#
+#
+#  5. you will get 2 files in the directory: paste the public key in EC2 server by the following steps:
+            # i. cd to the home directory 
+            # ii. do ls , you will see a ".ssh" folder
+            # iii. inside it , "authorisedkey" file will be there.. "vim <filename>" and paste the public key there , and do ":wq"
+    # 6. the private key should be in the github repository secrets named : SSH_KEY
+    # 7. IMPORTANT : dont push the private and public key file into GITHUB , you can delete from here if you want 
